@@ -1,0 +1,28 @@
+{
+  "model": "ALS",
+  "parameters": {},
+  "history_days": 7,
+  "limit": 5000,
+  "window": 7,
+  "scored_days": 5,
+  "daily_mean": {
+    "ndcg_at_10": 0.06080886584521048,
+    "recent_recall_at_100": 0.15163219869941338,
+    "recall_at_100": 0.18563742184128956,
+    "seen_recall_at_100": 0.4783226435891617,
+    "unseen_recall_at_100": 0.11876540579755383,
+    "union_recall_at_100": 0.25584866850394045,
+    "incremental_recall_at_100": 0.10421646980452662,
+    "recall_at_500": 0.3174584661054186,
+    "seen_recall_at_500": 0.7207686192470364,
+    "unseen_recall_at_500": 0.23255105485119362,
+    "union_recall_at_500": 0.35538912296165287,
+    "incremental_recall_at_500": 0.2037569242622388
+  },
+  "seconds": 1078.91,
+  "requests": 25000,
+  "scored": 15631,
+  "no_positives": 9369,
+  "seen_scored": 9227,
+  "unseen_scored": 15070
+}

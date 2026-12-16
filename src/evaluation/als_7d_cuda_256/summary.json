@@ -1,0 +1,40 @@
+{
+  "model": "als",
+  "parameters": {
+    "device": "cuda",
+    "seed": 42,
+    "factors": 256,
+    "epochs": 15,
+    "regularization": 0.05,
+    "half_life_days": 2,
+    "alpha": 10,
+    "device_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130"
+  },
+  "history_days": 7,
+  "limit": 5000,
+  "window": 7,
+  "scored_days": 5,
+  "daily_mean": {
+    "ndcg_at_10": 0.0896947915870123,
+    "recent_recall_at_100": 0.15163219869941338,
+    "recall_at_100": 0.2381459945772746,
+    "seen_recall_at_100": 0.7266654969179135,
+    "unseen_recall_at_100": 0.13419004812780128,
+    "union_recall_at_100": 0.27042210513981113,
+    "incremental_recall_at_100": 0.11878990644039711,
+    "recall_at_500": 0.37382004432911936,
+    "seen_recall_at_500": 0.9240691771484238,
+    "unseen_recall_at_500": 0.26283015461642745,
+    "union_recall_at_500": 0.38313322668360106,
+    "incremental_recall_at_500": 0.23150102798418742
+  },
+  "seconds": 701.963,
+  "requests": 25000,
+  "scored": 15631,
+  "no_positives": 9369,
+  "seen_scored": 9227,
+  "unseen_scored": 15070,
+  "training_seconds": 528.4994,
+  "inference_seconds": 66.1511
+}

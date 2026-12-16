@@ -1,0 +1,20 @@
+{
+  "model": "bpr",
+  "parameters": {
+    "epochs": 8,
+    "factors": 16,
+    "seed": 42
+  },
+  "limit": 5000,
+  "window": 7,
+  "scored_days": 1,
+  "daily_mean": {
+    "ndcg_at_10": 0.01241293166854918,
+    "recall_at_100": 0.05687161333054975
+  },
+  "seconds": 54.272,
+  "peak_rss_mib": 366.59765625,
+  "requests": 5000,
+  "scored": 3107,
+  "no_positives": 1893
+}

@@ -1,0 +1,24 @@
+{
+  "pool_comparisons": 100000,
+  "scored": 15631,
+  "buyers": 13547,
+  "pool": "hybrid_500",
+  "difference": "DCNv2 minus CatBoostRanker",
+  "bootstrap_unit": "buyer across all five days",
+  "replicates": 5000,
+  "seed": 42,
+  "ndcg_at_10": {
+    "difference": 0.00010580910301423202,
+    "percentile_95": [
+      -0.0011395497065834123,
+      0.0013042502000579104
+    ]
+  },
+  "recall_at_100": {
+    "difference": 4.596563880921948e-05,
+    "percentile_95": [
+      -0.0012460277082411023,
+      0.0013329893666233768
+    ]
+  }
+}

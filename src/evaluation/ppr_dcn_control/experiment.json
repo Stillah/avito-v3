@@ -1,0 +1,1875 @@
+{
+  "ranker": "DCNv2",
+  "training_seconds": 283.335,
+  "training_rows": 4587000,
+  "training_groups": 45870,
+  "training_device": "cuda",
+  "parameters": {
+    "hidden_units": [
+      64,
+      32
+    ],
+    "cross_layers": 2,
+    "loss": "listwise",
+    "lr": 0.002,
+    "batch_size": 8192,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 2.0,
+    "normalize_numeric": false,
+    "random_state": 42,
+    "chunk_rows": 1000000,
+    "features": [
+      "als_score",
+      "als_strength",
+      "outside_als_top500",
+      "log_position",
+      "seen",
+      "log_recent",
+      "view_count",
+      "today_count",
+      "saved",
+      "days",
+      "recency",
+      "span",
+      "anchor_distance",
+      "after_anchor",
+      "same_location",
+      "same_region",
+      "location_share",
+      "region_share",
+      "log_views",
+      "log_views_24h",
+      "log_views_6h",
+      "log_saves",
+      "log_messages",
+      "age",
+      "freshness",
+      "trend",
+      "favorite_rate",
+      "contact_rate",
+      "log_co_views",
+      "co_view_fraction",
+      "session_knn_score",
+      "session_knn_rank_weight",
+      "covisitation_score",
+      "covisitation_rank_weight",
+      "als_score_missing"
+    ],
+    "epochs": 6,
+    "train_days": [
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6
+    ],
+    "history_start": -28,
+    "factors": 256,
+    "als_seed": 42,
+    "als_device": "cuda",
+    "selection": {
+      "policy": "rrf60_ppr1_neighbors0.125_recent10",
+      "recall_at_100": 0.27024160761666105,
+      "config": {
+        "weights": [
+          1,
+          1,
+          0,
+          0.125,
+          0.125
+        ],
+        "constant": 60,
+        "reserve": "recent",
+        "count": 10
+      },
+      "days": [
+        -10,
+        -9,
+        -8,
+        -7,
+        -6
+      ],
+      "limit": 5000,
+      "channels": [
+        "als",
+        "ppr",
+        "recent",
+        "session_knn",
+        "covisitation"
+      ],
+      "k": 100,
+      "policies": 123,
+      "daily": {
+        "-10": 0.26978291593003806,
+        "-9": 0.2703244608250461,
+        "-8": 0.2701090210125326,
+        "-7": 0.2645656190482588,
+        "-6": 0.2764260212674298
+      }
+    }
+  },
+  "gpu": "Tesla T4",
+  "seconds": 408.27,
+  "folds": [
+    {
+      "day": -27,
+      "history_days": 1,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 4.191658797000002,
+        "training_seconds": 16.31136695600003,
+        "inference_seconds": 3.728848249000009
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 9039,
+      "ppr_matches": 429524,
+      "training_rows": 163800,
+      "training_groups": 1638
+    },
+    {
+      "day": -26,
+      "history_days": 2,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 6.336354090000043,
+        "training_seconds": 26.87086114100009,
+        "inference_seconds": 5.604792755999881
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 8111,
+      "ppr_matches": 459843,
+      "training_rows": 183300,
+      "training_groups": 1833
+    },
+    {
+      "day": -25,
+      "history_days": 3,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 7.955352160000018,
+        "training_seconds": 35.885076112000036,
+        "inference_seconds": 6.879136270999936
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 9432,
+      "ppr_matches": 472286,
+      "training_rows": 179900,
+      "training_groups": 1799
+    },
+    {
+      "day": -24,
+      "history_days": 4,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 11.084199978999948,
+        "training_seconds": 45.644062757999905,
+        "inference_seconds": 8.451313725000091
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 9501,
+      "ppr_matches": 476130,
+      "training_rows": 195800,
+      "training_groups": 1958
+    },
+    {
+      "day": -23,
+      "history_days": 5,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 14.41245882100003,
+        "training_seconds": 59.36910798200023,
+        "inference_seconds": 10.47782548899977
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10474,
+      "ppr_matches": 482508,
+      "training_rows": 193600,
+      "training_groups": 1936
+    },
+    {
+      "day": -22,
+      "history_days": 6,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 16.463523841999972,
+        "training_seconds": 65.72161798699995,
+        "inference_seconds": 10.706033793000017
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10969,
+      "ppr_matches": 480656,
+      "training_rows": 202000,
+      "training_groups": 2020
+    },
+    {
+      "day": -21,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 19.55083428399996,
+        "training_seconds": 77.16754499399997,
+        "inference_seconds": 10.863629150999941
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11338,
+      "ppr_matches": 481431,
+      "training_rows": 203300,
+      "training_groups": 2033
+    },
+    {
+      "day": -20,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 19.312830328000018,
+        "training_seconds": 75.3426758630003,
+        "inference_seconds": 11.647730202999696
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11358,
+      "ppr_matches": 482743,
+      "training_rows": 198700,
+      "training_groups": 1987
+    },
+    {
+      "day": -19,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 22.869080491999966,
+        "training_seconds": 80.54597884199984,
+        "inference_seconds": 12.621730304000266
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11466,
+      "ppr_matches": 482526,
+      "training_rows": 203200,
+      "training_groups": 2032
+    },
+    {
+      "day": -18,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 22.602030979000006,
+        "training_seconds": 79.05132147699942,
+        "inference_seconds": 12.099023144000626
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10859,
+      "ppr_matches": 482897,
+      "training_rows": 211800,
+      "training_groups": 2118
+    },
+    {
+      "day": -17,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 22.314274865000016,
+        "training_seconds": 81.91316653099977,
+        "inference_seconds": 11.118560262000301
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11230,
+      "ppr_matches": 483433,
+      "training_rows": 219700,
+      "training_groups": 2197
+    },
+    {
+      "day": -16,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 51.75521487,
+        "training_seconds": 76.1516833339999,
+        "inference_seconds": 11.82870841500008
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11533,
+      "ppr_matches": 484715,
+      "training_rows": 211800,
+      "training_groups": 2118
+    },
+    {
+      "day": -15,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 51.567271328000004,
+        "training_seconds": 79.01263644900021,
+        "inference_seconds": 12.14501684999982
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10965,
+      "ppr_matches": 481284,
+      "training_rows": 224400,
+      "training_groups": 2244
+    },
+    {
+      "day": -14,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 25.85122446700001,
+        "training_seconds": 78.37383909900024,
+        "inference_seconds": 12.190502436999793
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11285,
+      "ppr_matches": 484329,
+      "training_rows": 222800,
+      "training_groups": 2228
+    },
+    {
+      "day": -13,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 26.296390437000014,
+        "training_seconds": 83.94929709600007,
+        "inference_seconds": 12.576802863999944
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11275,
+      "ppr_matches": 484327,
+      "training_rows": 218000,
+      "training_groups": 2180
+    },
+    {
+      "day": -12,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 26.42250614400001,
+        "training_seconds": 80.69259890600023,
+        "inference_seconds": 12.444381426999769
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11321,
+      "ppr_matches": 483901,
+      "training_rows": 222600,
+      "training_groups": 2226
+    },
+    {
+      "day": -11,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 26.650784166999983,
+        "training_seconds": 90.36458135000021,
+        "inference_seconds": 12.703109153999776
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11067,
+      "ppr_matches": 485082,
+      "training_rows": 224100,
+      "training_groups": 2241
+    },
+    {
+      "day": -10,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 25.258699573000058,
+        "training_seconds": 83.03488162600013,
+        "inference_seconds": 13.023605576999898
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10857,
+      "ppr_matches": 485529,
+      "training_rows": 224900,
+      "training_groups": 2249
+    },
+    {
+      "day": -9,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 27.542487392999988,
+        "training_seconds": 96.12561940900014,
+        "inference_seconds": 13.194785426999943
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11381,
+      "ppr_matches": 484422,
+      "training_rows": 216600,
+      "training_groups": 2166
+    },
+    {
+      "day": -8,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 27.677675369999974,
+        "training_seconds": 86.22437128600006,
+        "inference_seconds": 14.196887822999884
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11270,
+      "ppr_matches": 482406,
+      "training_rows": 217500,
+      "training_groups": 2175
+    },
+    {
+      "day": -7,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 27.98042400399993,
+        "training_seconds": 100.00766783999995,
+        "inference_seconds": 14.19681812500005
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11258,
+      "ppr_matches": 482354,
+      "training_rows": 223300,
+      "training_groups": 2233
+    },
+    {
+      "day": -6,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {},
+      "timings": {
+        "session_seconds": 28.51219257699995,
+        "training_seconds": 87.07689490999974,
+        "inference_seconds": 13.099963778000188
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10726,
+      "ppr_matches": 484683,
+      "training_rows": 225900,
+      "training_groups": 2259
+    },
+    {
+      "day": -5,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {
+        "retrieval": {
+          "requests": 5000,
+          "scored": 3117,
+          "no_positives": 1883,
+          "positives": 63293,
+          "seen_scored": 1795,
+          "unseen_scored": 2987,
+          "ndcg_at_10": 0.11377924932146269,
+          "recent_recall_at_100": 0.15583359794192808,
+          "recall_at_100": 0.2798896058393438,
+          "seen_recall_at_100": 0.8849139059293653,
+          "unseen_recall_at_100": 0.14629505434504647,
+          "union_recall_at_100": 0.28693800027962774,
+          "incremental_recall_at_100": 0.13110440233769885,
+          "recall_at_500": 0.2798896058393438,
+          "seen_recall_at_500": 0.8849139059293653,
+          "unseen_recall_at_500": 0.14629505434504647,
+          "union_recall_at_500": 0.28693800027962774,
+          "incremental_recall_at_500": 0.13110440233769885
+        }
+      },
+      "timings": {
+        "session_seconds": 66.19972190799999,
+        "training_seconds": 93.02798102899993,
+        "inference_seconds": 13.850775386000066
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 11166,
+      "ppr_matches": 486050
+    },
+    {
+      "day": -4,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {
+        "retrieval": {
+          "requests": 5000,
+          "scored": 3026,
+          "no_positives": 1974,
+          "positives": 67374,
+          "seen_scored": 1783,
+          "unseen_scored": 2908,
+          "ndcg_at_10": 0.12100271395201062,
+          "recent_recall_at_100": 0.1574591219195514,
+          "recall_at_100": 0.27360841203094866,
+          "seen_recall_at_100": 0.8823658564457941,
+          "unseen_recall_at_100": 0.1407632665850066,
+          "union_recall_at_100": 0.28184766598683664,
+          "incremental_recall_at_100": 0.12438854406728408,
+          "recall_at_500": 0.27360841203094866,
+          "seen_recall_at_500": 0.8823658564457941,
+          "unseen_recall_at_500": 0.1407632665850066,
+          "union_recall_at_500": 0.28184766598683664,
+          "incremental_recall_at_500": 0.12438854406728408
+        }
+      },
+      "timings": {
+        "session_seconds": 67.486214228,
+        "training_seconds": 93.44093515999992,
+        "inference_seconds": 14.118584042000066
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10698,
+      "ppr_matches": 485133
+    },
+    {
+      "day": -3,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {
+        "retrieval": {
+          "requests": 5000,
+          "scored": 3178,
+          "no_positives": 1822,
+          "positives": 75814,
+          "seen_scored": 1863,
+          "unseen_scored": 3089,
+          "ndcg_at_10": 0.11466246814429579,
+          "recent_recall_at_100": 0.1406636178508806,
+          "recall_at_100": 0.25418669759165685,
+          "seen_recall_at_100": 0.8809103854688811,
+          "unseen_recall_at_100": 0.13486399240800206,
+          "union_recall_at_100": 0.26119115124728826,
+          "incremental_recall_at_100": 0.12052753339640712,
+          "recall_at_500": 0.25418669759165685,
+          "seen_recall_at_500": 0.8809103854688811,
+          "unseen_recall_at_500": 0.13486399240800206,
+          "union_recall_at_500": 0.26119115124728826,
+          "incremental_recall_at_500": 0.12052753339640712
+        }
+      },
+      "timings": {
+        "session_seconds": 30.62232895699998,
+        "training_seconds": 102.85967871000031,
+        "inference_seconds": 14.212032949999696
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10559,
+      "ppr_matches": 485082
+    },
+    {
+      "day": -2,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {
+        "retrieval": {
+          "requests": 5000,
+          "scored": 3118,
+          "no_positives": 1882,
+          "positives": 75205,
+          "seen_scored": 1870,
+          "unseen_scored": 3002,
+          "ndcg_at_10": 0.11642595328858174,
+          "recent_recall_at_100": 0.15427701030910942,
+          "recall_at_100": 0.2634942009763628,
+          "seen_recall_at_100": 0.8780784595757432,
+          "unseen_recall_at_100": 0.13334077107960512,
+          "union_recall_at_100": 0.27220887828695745,
+          "incremental_recall_at_100": 0.11793186797784723,
+          "recall_at_500": 0.2634942009763628,
+          "seen_recall_at_500": 0.8780784595757432,
+          "unseen_recall_at_500": 0.13334077107960512,
+          "union_recall_at_500": 0.27220887828695745,
+          "incremental_recall_at_500": 0.11793186797784723
+        }
+      },
+      "timings": {
+        "session_seconds": 30.342662596000025,
+        "training_seconds": 100.39971362199987,
+        "inference_seconds": 14.712752657000124
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10257,
+      "ppr_matches": 486068
+    },
+    {
+      "day": -1,
+      "history_days": 7,
+      "seed": 42,
+      "factors": 256,
+      "device": "cuda",
+      "requests": 5000,
+      "metrics": {
+        "retrieval": {
+          "requests": 5000,
+          "scored": 3192,
+          "no_positives": 1808,
+          "positives": 76730,
+          "seen_scored": 1916,
+          "unseen_scored": 3084,
+          "ndcg_at_10": 0.11610610929425418,
+          "recent_recall_at_100": 0.14992764547559742,
+          "recall_at_100": 0.26327276736645505,
+          "seen_recall_at_100": 0.8662556209212163,
+          "unseen_recall_at_100": 0.13703375730982773,
+          "union_recall_at_100": 0.27191249509465437,
+          "incremental_recall_at_100": 0.12198484961905681,
+          "recall_at_500": 0.26327276736645505,
+          "seen_recall_at_500": 0.8662556209212163,
+          "unseen_recall_at_500": 0.13703375730982773,
+          "union_recall_at_500": 0.27191249509465437,
+          "incremental_recall_at_500": 0.12198484961905681
+        }
+      },
+      "timings": {
+        "session_seconds": 30.28144480399999,
+        "training_seconds": 104.82946020700001,
+        "inference_seconds": 14.054411794999965
+      },
+      "selection": {
+        "policy": "rrf60_ppr1_neighbors0.125_recent10",
+        "recall_at_100": 0.27024160761666105,
+        "config": {
+          "weights": [
+            1,
+            1,
+            0,
+            0.125,
+            0.125
+          ],
+          "constant": 60,
+          "reserve": "recent",
+          "count": 10
+        },
+        "days": [
+          -10,
+          -9,
+          -8,
+          -7,
+          -6
+        ],
+        "limit": 5000,
+        "channels": [
+          "als",
+          "ppr",
+          "recent",
+          "session_knn",
+          "covisitation"
+        ],
+        "k": 100,
+        "policies": 123,
+        "daily": {
+          "-10": 0.26978291593003806,
+          "-9": 0.2703244608250461,
+          "-8": 0.2701090210125326,
+          "-7": 0.2645656190482588,
+          "-6": 0.2764260212674298
+        }
+      },
+      "first_test": -5,
+      "limit": 5000,
+      "pool_rows": 500000,
+      "missing_als_scores": 10886,
+      "ppr_matches": 486180
+    }
+  ],
+  "inference_seconds": 0.9616
+}

@@ -1,0 +1,4 @@
+.venv
+.eval_cache/
+__pycache__/
+bootcamp_w1_2027

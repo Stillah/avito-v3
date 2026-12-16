@@ -1,0 +1,255 @@
+{
+  "model": "DCNv2 with PPR",
+  "config": {
+    "hidden_units": [
+      64,
+      32
+    ],
+    "cross_layers": 2,
+    "loss": "listwise",
+    "lr": 0.002,
+    "batch_size": 8192,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 2.0,
+    "normalize_numeric": false,
+    "random_state": 42,
+    "chunk_rows": 1000000,
+    "epochs": 6,
+    "features": [
+      "als_score",
+      "als_strength",
+      "outside_als_top500",
+      "log_position",
+      "seen",
+      "log_recent",
+      "view_count",
+      "today_count",
+      "saved",
+      "days",
+      "recency",
+      "span",
+      "anchor_distance",
+      "after_anchor",
+      "same_location",
+      "same_region",
+      "location_share",
+      "region_share",
+      "log_views",
+      "log_views_24h",
+      "log_views_6h",
+      "log_saves",
+      "log_messages",
+      "age",
+      "freshness",
+      "trend",
+      "favorite_rate",
+      "contact_rate",
+      "log_co_views",
+      "co_view_fraction",
+      "session_knn_score",
+      "session_knn_rank_weight",
+      "covisitation_score",
+      "covisitation_rank_weight",
+      "ppr_score",
+      "ppr_rank_weight",
+      "als_score_missing"
+    ]
+  },
+  "gpu": "Tesla T4",
+  "training_seconds": 491.911,
+  "policy": "rrf60_ppr1_neighbors0.125_recent10",
+  "folds": [
+    {
+      "day": -27,
+      "history_days": 1,
+      "requests": 5000,
+      "training_groups": 1638,
+      "rows": 163800
+    },
+    {
+      "day": -26,
+      "history_days": 2,
+      "requests": 5000,
+      "training_groups": 1833,
+      "rows": 183300
+    },
+    {
+      "day": -25,
+      "history_days": 3,
+      "requests": 5000,
+      "training_groups": 1799,
+      "rows": 179900
+    },
+    {
+      "day": -24,
+      "history_days": 4,
+      "requests": 5000,
+      "training_groups": 1958,
+      "rows": 195800
+    },
+    {
+      "day": -23,
+      "history_days": 5,
+      "requests": 5000,
+      "training_groups": 1936,
+      "rows": 193600
+    },
+    {
+      "day": -22,
+      "history_days": 6,
+      "requests": 5000,
+      "training_groups": 2020,
+      "rows": 202000
+    },
+    {
+      "day": -21,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2033,
+      "rows": 203300
+    },
+    {
+      "day": -20,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 1987,
+      "rows": 198700
+    },
+    {
+      "day": -19,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2032,
+      "rows": 203200
+    },
+    {
+      "day": -18,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2118,
+      "rows": 211800
+    },
+    {
+      "day": -17,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2197,
+      "rows": 219700
+    },
+    {
+      "day": -16,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2118,
+      "rows": 211800
+    },
+    {
+      "day": -15,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2244,
+      "rows": 224400
+    },
+    {
+      "day": -14,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2228,
+      "rows": 222800
+    },
+    {
+      "day": -13,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2180,
+      "rows": 218000
+    },
+    {
+      "day": -12,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2226,
+      "rows": 222600
+    },
+    {
+      "day": -11,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2241,
+      "rows": 224100
+    },
+    {
+      "day": -10,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2249,
+      "rows": 224900
+    },
+    {
+      "day": -9,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2166,
+      "rows": 216600
+    },
+    {
+      "day": -8,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2175,
+      "rows": 217500
+    },
+    {
+      "day": -7,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2233,
+      "rows": 223300
+    },
+    {
+      "day": -6,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2259,
+      "rows": 225900
+    },
+    {
+      "day": -5,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2289,
+      "rows": 228900
+    },
+    {
+      "day": -4,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2238,
+      "rows": 223800
+    },
+    {
+      "day": -3,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2343,
+      "rows": 234300
+    },
+    {
+      "day": -2,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2326,
+      "rows": 232600
+    },
+    {
+      "day": -1,
+      "history_days": 7,
+      "requests": 5000,
+      "training_groups": 2395,
+      "rows": 239500
+    }
+  ],
+  "historical_requests": 135000,
+  "training_rows": 5746100,
+  "training_groups": 57461
+}

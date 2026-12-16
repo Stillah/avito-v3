@@ -1,0 +1,89 @@
+{
+  "days": [
+    {
+      "day": -5,
+      "requests": 5000,
+      "blocked": 30849,
+      "ndcg_at_10": 0.11040270674822236,
+      "perfect_order_100": 0.30265626145964103,
+      "perfect_seen": 0.21763177273825235,
+      "perfect_window": 0.5489297000571995,
+      "repeat_gain": 0.09671033434722368,
+      "discovery_gain": 0.013692372400998772,
+      "with_hit": 0.4578,
+      "with_repeat": 0.359,
+      "nonempty": 3117,
+      "positives": 63293
+    },
+    {
+      "day": -4,
+      "requests": 5000,
+      "blocked": 28321,
+      "ndcg_at_10": 0.11281744760940646,
+      "perfect_order_100": 0.30025750637246873,
+      "perfect_seen": 0.2204245104637978,
+      "perfect_window": 0.5216330021572865,
+      "repeat_gain": 0.1005742022373328,
+      "discovery_gain": 0.012243245372073549,
+      "with_hit": 0.4476,
+      "with_repeat": 0.3566,
+      "nonempty": 3026,
+      "positives": 67374
+    },
+    {
+      "day": -3,
+      "requests": 5000,
+      "blocked": 27942,
+      "ndcg_at_10": 0.11184699557848343,
+      "perfect_order_100": 0.3077380932301292,
+      "perfect_seen": 0.22555807581981807,
+      "perfect_window": 0.5534680501221355,
+      "repeat_gain": 0.09945041927334457,
+      "discovery_gain": 0.012396576305138763,
+      "with_hit": 0.4686,
+      "with_repeat": 0.3726,
+      "nonempty": 3178,
+      "positives": 75814
+    },
+    {
+      "day": -2,
+      "requests": 5000,
+      "blocked": 30259,
+      "ndcg_at_10": 0.11320823165126881,
+      "perfect_order_100": 0.30722608105007587,
+      "perfect_seen": 0.23094479330009912,
+      "perfect_window": 0.5417260969072135,
+      "repeat_gain": 0.10021882206028035,
+      "discovery_gain": 0.012989409590988626,
+      "with_hit": 0.4652,
+      "with_repeat": 0.374,
+      "nonempty": 3118,
+      "positives": 75205
+    },
+    {
+      "day": -1,
+      "requests": 5000,
+      "blocked": 36532,
+      "ndcg_at_10": 0.115509729411395,
+      "perfect_order_100": 0.31378519931980225,
+      "perfect_seen": 0.23213416657761007,
+      "perfect_window": 0.5558823413575399,
+      "repeat_gain": 0.1012144785685348,
+      "discovery_gain": 0.014295250842860138,
+      "with_hit": 0.479,
+      "with_repeat": 0.3832,
+      "nonempty": 3192,
+      "positives": 76730
+    }
+  ],
+  "means": {
+    "ndcg_at_10": 0.11275702219975521,
+    "perfect_order_100": 0.30633262828642344,
+    "perfect_seen": 0.22533866377991546,
+    "perfect_window": 0.544327838120275,
+    "repeat_gain": 0.09963365129734324,
+    "discovery_gain": 0.013123370902411969,
+    "with_hit": 0.46364,
+    "with_repeat": 0.36907999999999996
+  }
+}

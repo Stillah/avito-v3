@@ -1,0 +1,2 @@
+day,requests,scored,no_positives,positives,ndcg_at_10,recall_at_100,seconds,rolling_ndcg_at_10,rolling_recall_at_100
+-6,5000,3107,1893,65984,0.04351292396466263,0.12025169680137127,122.796,0.04351292396466263,0.12025169680137127

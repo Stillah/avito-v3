@@ -1,0 +1,17 @@
+{
+  "requests": 31038,
+  "items_per_request": 10,
+  "candidate_count": 100,
+  "bytes": 4156613,
+  "sha256": "3c8482adc41cbbfe04553bd83f82f2f6f8bc7201a658bcb73d884442c4d913d7",
+  "checks": [
+    "request IDs and order",
+    "ordered top 10",
+    "unique IDs",
+    "catalog membership",
+    "same microcategory",
+    "no anchor",
+    "all historical first messages",
+    "size"
+  ]
+}
