@@ -12,7 +12,11 @@ from src.candgen.factorization import _top_indices
 from src.metrics import MAX_K
 
 QUERY = ["user_id", "catalog_cat", "anchor_item_id"]
-SCHEMA = {**dict.fromkeys(QUERY, pl.Int32), "ids": pl.List(pl.Int32), "scores": pl.List(pl.Float32)}
+SCHEMA = {
+    **dict.fromkeys(QUERY, pl.Int32),
+    "ids": pl.List(pl.Int32),
+    "scores": pl.List(pl.Float32),
+}
 
 
 def _transition(edges, device):
@@ -21,8 +25,12 @@ def _transition(edges, device):
     degree = np.asarray(edges.sum(axis=1)).ravel()
     transposed.data /= degree[transposed.indices]
     return torch.sparse_csr_tensor(
-        transposed.indptr, transposed.indices, transposed.data,
-        size=transposed.shape, device=device, check_invariants=True,
+        transposed.indptr,
+        transposed.indices,
+        transposed.data,
+        size=transposed.shape,
+        device=device,
+        check_invariants=True,
     )
 
 
@@ -43,8 +51,19 @@ def _indices(keys, values):
     return indices
 
 
-def _category(part, requests, blocked, *, device, restart, anchor_weight, steps,
-              batch_size, penalties, k):
+def _category(
+    part,
+    requests,
+    blocked,
+    *,
+    device,
+    restart,
+    anchor_weight,
+    steps,
+    batch_size,
+    penalties,
+    k,
+):
     users, u = np.unique(part["user_id"].to_numpy(), return_inverse=True)
     items, i = np.unique(part["item_id"].to_numpy(), return_inverse=True)
     weights = part["weight"].to_numpy().astype(np.float32)
@@ -54,6 +73,8 @@ def _category(part, requests, blocked, *, device, restart, anchor_weight, steps,
     degree = np.asarray(edges.sum(axis=0)).ravel()
     scales = {p: (1.0 + degree) ** -p for p in penalties if p}
     rows = {p: [] for p in penalties}
+    chunks = {p: [] for p in penalties}
+    processed = 0
 
     for batch in requests.iter_slices(batch_size):
         buyers = _indices(users, batch["user_id"].to_numpy())
@@ -62,8 +83,13 @@ def _category(part, requests, blocked, *, device, restart, anchor_weight, steps,
         query = edges[buyers].toarray()
         query *= (1 - anchor_weight) / query.sum(axis=1, keepdims=True)
         query[np.arange(len(buyers)), anchors] += anchor_weight
-        state = _walk(to_buyers, to_items, torch.from_numpy(query.T.copy()).to(device),
-                      restart, steps)
+        state = _walk(
+            to_buyers,
+            to_items,
+            torch.from_numpy(query.T.copy()).to(device),
+            restart,
+            steps,
+        )
         scores = state.T.contiguous().cpu().numpy()
         if not np.isfinite(scores).all():
             raise FloatingPointError("Non-finite PageRank scores")
@@ -79,13 +105,34 @@ def _category(part, requests, blocked, *, device, restart, anchor_weight, steps,
                 top = top[values[top] > 0]  # Never fill from disconnected components.
                 rows[p].append((*key, items[top].tolist(), values[top].tolist()))
         del state, scores, query
-    return {p: pl.DataFrame(data, schema=SCHEMA, orient="row") for p, data in rows.items()}
+        processed += batch.height
+        # Python lists of half a million top-500 results exceed Kaggle host memory.
+        if processed % 4096 < batch.height or processed == requests.height:
+            for p, values in rows.items():
+                chunks[p].append(pl.DataFrame(values, schema=SCHEMA, orient="row"))
+                values.clear()
+            if requests.height >= 10000:
+                print("PageRank", processed, "/", requests.height, flush=True)
+    return {p: pl.concat(data) for p, data in chunks.items()}
 
 
 @torch.inference_mode()
-def recommend(events, requests, contacts, *, cutoff, half_life_days=2.0,
-              restart=0.35, anchor_weight=0.35, steps=20, batch_size=64,
-              device="cpu", penalties=(0.0,), k=MAX_K, timings=None):
+def recommend(
+    events,
+    requests,
+    contacts,
+    *,
+    cutoff,
+    half_life_days=2.0,
+    restart=0.35,
+    anchor_weight=0.35,
+    steps=20,
+    batch_size=64,
+    device="cpu",
+    penalties=(0.0,),
+    k=MAX_K,
+    timings=None,
+):
     """Return per-anchor rankings keyed by popularity exponent, sharing one walk.
 
     Pass a lazy history window and all prior contacts. Each edge sums decayed
@@ -106,23 +153,39 @@ def recommend(events, requests, contacts, *, cutoff, half_life_days=2.0,
     parts = {}
     if requests.height:
         categories = requests["catalog_cat"].unique()
-        edges = (weighted_events(events, cutoff, half_life_days)
-                 .filter(pl.col("catalog_cat").is_in(categories.implode()))
-                 .group_by("catalog_cat", "user_id", "item_id").agg(pl.col("weight").sum())
-                 .collect(engine="streaming"))
+        edges = (
+            weighted_events(events, cutoff, half_life_days)
+            .filter(pl.col("catalog_cat").is_in(categories.implode()))
+            .group_by("catalog_cat", "user_id", "item_id")
+            .agg(pl.col("weight").sum())
+            .collect(engine="streaming")
+        )
         parts = edges.partition_by("catalog_cat", as_dict=True, include_key=False)
         del edges
     built = perf_counter()
     for key, batch in requests.group_by("catalog_cat"):
         if key not in parts:
             raise ValueError("Missing history for requested category")
-        results = _category(parts.pop(key), batch, blocked, device=device, restart=restart,
-                            anchor_weight=anchor_weight, steps=steps, batch_size=batch_size,
-                            penalties=output.keys(), k=k)
-        for p in output:
-            output[p].append(results[p])
-    ranked = {p: pl.concat(frames).sort(QUERY) if frames else pl.DataFrame(schema=SCHEMA)
-              for p, frames in output.items()}
+        results = _category(
+            parts.pop(key),
+            batch,
+            blocked,
+            device=device,
+            restart=restart,
+            anchor_weight=anchor_weight,
+            steps=steps,
+            batch_size=batch_size,
+            penalties=output.keys(),
+            k=k,
+        )
+        for p, frames in output.items():
+            frames.append(results[p])
+    ranked = {
+        p: pl.concat(frames).sort(QUERY) if frames else pl.DataFrame(schema=SCHEMA)
+        for p, frames in output.items()
+    }
     if timings is not None:
-        timings.update(graph_seconds=built - started, inference_seconds=perf_counter() - built)
+        timings.update(
+            graph_seconds=built - started, inference_seconds=perf_counter() - built
+        )
     return ranked

@@ -15,8 +15,9 @@ def weighted_events(events, cutoff, half_life_days):
     weights = {"view": 1.0, "favorite": 5.0, "first_text_message": 10.0}
     weight = pl.col("event_type").replace_strict(weights, return_dtype=pl.Float64)
     decay = pl.lit(2.0).pow((time - cutoff) / (half_life_days * 86_400_000_000))
-    return (events.filter(time < cutoff, pl.col("event_type").is_in(list(weights)))
-            .select("catalog_cat", "user_id", "item_id", weight=weight * decay))
+    return events.filter(
+        time < cutoff, pl.col("event_type").is_in(list(weights))
+    ).select("catalog_cat", "user_id", "item_id", weight=weight * decay)
 
 
 def _cg_update(confidence, x, y, regularization, steps=3):
@@ -57,8 +58,14 @@ def _fit_cuda(matrix, factors, epochs, regularization, rng):
     import torch
 
     def sparse(m):
-        return torch.sparse_csr_tensor(m.indptr, m.indices, m.data, size=m.shape,
-                                       device="cuda", check_invariants=True)
+        return torch.sparse_csr_tensor(
+            m.indptr,
+            m.indices,
+            m.data,
+            size=m.shape,
+            device="cuda",
+            check_invariants=True,
+        )
 
     def initial(n):
         values = rng.random((n, factors), dtype=np.float32) * 0.01
@@ -74,16 +81,33 @@ def _fit_cuda(matrix, factors, epochs, regularization, rng):
     return x.cpu().numpy(), y.cpu().numpy()
 
 
-def recommend(events, groups, contacts, *, cutoff, epochs=15, factors=64, seed=42, device="cpu",
-              alpha=10.0, regularization=0.05, half_life_days=2.0, timings=None, return_scores=False,
-              score_items=None):
+def recommend(
+    events,
+    groups,
+    contacts,
+    *,
+    cutoff,
+    epochs=15,
+    factors=64,
+    seed=42,
+    device="cpu",
+    alpha=10.0,
+    regularization=0.05,
+    half_life_days=2.0,
+    timings=None,
+    return_scores=False,
+    score_items=None,
+):
     """Fit observed-pair confidence 1 + alpha * sum(decayed event weights)."""
     if alpha <= 0 or regularization < 0:
         raise ValueError("Use positive alpha and nonnegative regularization")
     if device == "cuda":
         import torch
+
         if not torch.cuda.is_available():
-            raise RuntimeError("CUDA iALS requires PyTorch with an available CUDA device")
+            raise RuntimeError(
+                "CUDA iALS requires PyTorch with an available CUDA device"
+            )
     elif device == "cpu":
         from implicit.cpu.als import AlternatingLeastSquares
     else:
@@ -96,12 +120,23 @@ def recommend(events, groups, contacts, *, cutoff, epochs=15, factors=64, seed=4
         if device == "cuda":
             return _fit_cuda(matrix, factors, epochs, regularization, rng)
         model = AlternatingLeastSquares(
-            factors=factors, iterations=epochs, regularization=regularization,
-            alpha=1.0, random_state=rng,
+            factors=factors,
+            iterations=epochs,
+            regularization=regularization,
+            alpha=1.0,
+            random_state=rng,
         )
         model.fit(matrix, show_progress=False)
         return model.user_factors, model.item_factors
 
     weighted = weighted_events(events, cutoff, half_life_days)
-    return rank_factors(weighted, groups, contacts, train, seed, timings, return_scores=return_scores,
-                        score_items=score_items)
+    return rank_factors(
+        weighted,
+        groups,
+        contacts,
+        train,
+        seed,
+        timings,
+        return_scores=return_scores,
+        score_items=score_items,
+    )

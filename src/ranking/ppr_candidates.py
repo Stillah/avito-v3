@@ -13,8 +13,9 @@ def generate(cache, day, output, *, limit=5000, device="cuda"):
     depth = min(7, day + 28)
     seeds, window, _, _, contacts = ev.fold_inputs(cache, day, limit, depth)
     timings = {}
-    ranked = recommend(window, seeds, contacts, cutoff=day * ev.DAY, device=device,
-                       timings=timings)[0]
+    ranked = recommend(
+        window, seeds, contacts, cutoff=day * ev.DAY, device=device, timings=timings
+    )[0]
     ev.validate(ranked.select(*QUERY, "ids"), window, contacts)
     if ranked.height != seeds.height or seeds.join(ranked, on=QUERY, how="anti").height:
         raise ValueError("Missing PageRank requests")

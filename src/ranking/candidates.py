@@ -12,8 +12,20 @@ from src.candgen import session
 from src.candgen.als import recommend
 
 
-def generate(cache, day, output, limit=5000, history_days=7, *, device="cpu", factors=64,
-             seed=42, multi_source=False, first_day=-28, first_test=-5):
+def generate(
+    cache,
+    day,
+    output,
+    limit=5000,
+    history_days=7,
+    *,
+    device="cpu",
+    factors=64,
+    seed=42,
+    multi_source=False,
+    first_day=-28,
+    first_test=-5,
+):
     if not first_day < day < 0:
         raise ValueError("Each target needs at least one prior day")
     depth = min(day - first_day, history_days)
@@ -25,7 +37,9 @@ def generate(cache, day, output, limit=5000, history_days=7, *, device="cpu", fa
         start = perf_counter()
         history = ev.history_lists(ev.eligible_views(past, groups, contacts))
         sources = session.recommend(past, groups, contacts, history, day * ev.DAY)
-        sources["recent"] = history.with_columns(pl.col("ids").list.head(session.SOURCE_K + 1))
+        sources["recent"] = history.with_columns(
+            pl.col("ids").list.head(session.SOURCE_K + 1)
+        )
         extra = {}
         for source, frame in sources.items():
             frame.write_parquet(output / f"{source}_{day}.parquet")
@@ -34,9 +48,18 @@ def generate(cache, day, output, limit=5000, history_days=7, *, device="cpu", fa
                     extra.setdefault((u, cat), set()).update(ids)
         extra = {key: sorted(items) for key, items in extra.items()}
         timings["session_seconds"] = perf_counter() - start
-    ranked = recommend(window, groups, contacts, cutoff=day * ev.DAY,
-                       return_scores=True, timings=timings, device=device, factors=factors, seed=seed,
-                       score_items=extra)
+    ranked = recommend(
+        window,
+        groups,
+        contacts,
+        cutoff=day * ev.DAY,
+        return_scores=True,
+        timings=timings,
+        device=device,
+        factors=factors,
+        seed=seed,
+        score_items=extra,
+    )
     ev.validate(ranked.select(*ev.GROUP, "ids"), window, contacts)
     ranked.write_parquet(output / f"als_{day}.parquet")
     if multi_source:
@@ -48,8 +71,16 @@ def generate(cache, day, output, limit=5000, history_days=7, *, device="cpu", fa
                 if source != "als":
                     ev.validate(frame.select(*ev.GROUP, "ids"), window, contacts)
                 metrics[source] = ev.score(seeds, frame, truth, history)
-        info = dict(day=day, history_days=depth, seed=seed, factors=factors, device=device,
-                    requests=seeds.height, metrics=metrics, timings=timings)
+        info = {
+            "day": day,
+            "history_days": depth,
+            "seed": seed,
+            "factors": factors,
+            "device": device,
+            "requests": seeds.height,
+            "metrics": metrics,
+            "timings": timings,
+        }
         (output / f"fold_{day}.json").write_text(json.dumps(info, indent=2))
     print(day, groups.height, timings, flush=True)
 
@@ -67,5 +98,14 @@ if __name__ == "__main__":
     parser.add_argument("--first-test", type=int, default=-5)
     args = parser.parse_args()
     for target in args.days:
-        generate(args.cache, target, args.output, limit=args.limit, multi_source=args.multi_source,
-                 device=args.device, factors=args.factors, seed=args.seed, first_test=args.first_test)
+        generate(
+            args.cache,
+            target,
+            args.output,
+            limit=args.limit,
+            multi_source=args.multi_source,
+            device=args.device,
+            factors=args.factors,
+            seed=args.seed,
+            first_test=args.first_test,
+        )

@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from avito-v3!")
+"""Package marker for the Avito recommendation project."""

@@ -3,12 +3,18 @@
 from math import log2
 from statistics import fmean
 
-
 CUTOFFS = (100, 500)
 MAX_K = max(CUTOFFS)
 METRICS = ("ndcg_at_10", "ndcg_at_10_nonempty", "recent_recall_at_100") + tuple(
-    f"{prefix}_at_{k}" for k in CUTOFFS for prefix in
-    ("recall", "seen_recall", "unseen_recall", "union_recall", "incremental_recall")
+    f"{prefix}_at_{k}"
+    for k in CUTOFFS
+    for prefix in (
+        "recall",
+        "seen_recall",
+        "unseen_recall",
+        "union_recall",
+        "incremental_recall",
+    )
 )
 DISCOUNTS = [1 / log2(rank + 1) for rank in range(1, 11)]
 IDEAL = [sum(DISCOUNTS[:n]) for n in range(11)]
@@ -49,7 +55,9 @@ def retrieval_metrics(ranked, relevant, history):
         if history is None:
             continue
         result[f"seen_recall_at_{k}"] = len(hits & seen) / len(seen) if seen else None
-        result[f"unseen_recall_at_{k}"] = len(hits & unseen) / len(unseen) if unseen else None
+        result[f"unseen_recall_at_{k}"] = (
+            len(hits & unseen) / len(unseen) if unseen else None
+        )
         result[f"union_recall_at_{k}"] = len(hits | recent_hits) / len(relevant)
         result[f"incremental_recall_at_{k}"] = len(hits - recent_hits) / len(relevant)
     return result
@@ -67,5 +75,5 @@ def means(rows):
 def rolling(rows, window=7):
     """Append trailing calendar-day means to consecutive daily results."""
     for i, row in enumerate(rows):
-        avg = means(rows[max(0, i + 1 - window):i + 1])
+        avg = means(rows[max(0, i + 1 - window) : i + 1])
         row.update({f"rolling_{key}": value for key, value in avg.items()})

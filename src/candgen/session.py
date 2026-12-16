@@ -17,9 +17,12 @@ SESSION_SIZE = 32
 
 def session_rows(past, cutoff):
     """Split by buyer, category and 30-minute gaps, then bound very long sessions."""
-    frame = (past.filter(pl.col(TIME) < cutoff)
-             .select(*GROUP, "item_id", TIME)
-             .sort(*GROUP, TIME, "item_id").collect(engine="streaming"))
+    frame = (
+        past.filter(pl.col(TIME) < cutoff)
+        .select(*GROUP, "item_id", TIME)
+        .sort(*GROUP, TIME, "item_id")
+        .collect(engine="streaming")
+    )
     if not frame.height:
         raise ValueError("Expected at least one historical view")
     start = np.zeros(frame.height, dtype=bool)
@@ -31,15 +34,19 @@ def session_rows(past, cutoff):
     idx = np.arange(frame.height, dtype=np.int32)
     offset = idx - np.maximum.accumulate(np.where(start, idx, 0))
     session = np.cumsum(offset % SESSION_SIZE == 0, dtype=np.int32) - 1
-    return (frame.with_columns(session=pl.Series(session))
-            .unique(["session", "item_id"], keep="last", maintain_order=True))
+    return frame.with_columns(session=pl.Series(session)).unique(
+        ["session", "item_id"], keep="last", maintain_order=True
+    )
 
 
 def _expand(bounds, sessions):
     """Flat row indices and parent indices for variable-length session segments."""
     lengths = bounds[sessions + 1] - bounds[sessions]
     parent = np.repeat(np.arange(len(sessions)), lengths)
-    rows = np.arange(len(parent)) + (bounds[sessions] - (np.cumsum(lengths) - lengths))[parent]
+    rows = (
+        np.arange(len(parent))
+        + (bounds[sessions] - (np.cumsum(lengths) - lengths))[parent]
+    )
     return rows, parent
 
 
@@ -50,7 +57,7 @@ def _rank(ids, votes, blocked):
     scores = np.bincount(inv, weights=votes)
     if blocked:
         scores[np.isin(unique, blocked)] = 0
-    order = np.argsort(-scores, kind="stable")[:SOURCE_K + 1]
+    order = np.argsort(-scores, kind="stable")[: SOURCE_K + 1]
     keep = order[scores[order] > 0]
     return unique[keep].tolist(), scores[keep].tolist()
 
@@ -81,7 +88,7 @@ class SessionIndex:
             if len(pos) > MAX_POSTINGS:
                 pos = pos[np.argsort(self.age[pos], kind="stable")[:MAX_POSTINGS]]
             positions.append(pos)
-            weights.append(0.8 ** i * np.exp2(-self.age[pos] / 172800))
+            weights.append(0.8**i * np.exp2(-self.age[pos] / 172800))
         if not positions:
             return ([], []), ([], [])
         pos = np.concatenate(positions)
@@ -113,10 +120,19 @@ def recommend(past, groups, contacts, history, cutoff):
     index = SessionIndex(past, cutoff)
     excluded = dict(contacts.group_by("user_id").agg("item_id").iter_rows())
     output = defaultdict(list)
-    for uid, cat, ids in groups.join(history, on=GROUP, how="left").select(*GROUP, "ids").iter_rows():
+    for uid, cat, ids in (
+        groups.join(history, on=GROUP, how="left").select(*GROUP, "ids").iter_rows()
+    ):
         lists = index.query(uid, ids or [], excluded.get(uid, []))
         for name, (items, scores) in zip(SOURCES, lists, strict=True):
             output[name].append((uid, cat, items, scores))
-    schema = {"user_id": pl.Int32, "catalog_cat": pl.Int32,
-              "ids": pl.List(pl.Int32), "scores": pl.List(pl.Float32)}
-    return {name: pl.DataFrame(output[name], schema=schema, orient="row") for name in SOURCES}
+    schema = {
+        "user_id": pl.Int32,
+        "catalog_cat": pl.Int32,
+        "ids": pl.List(pl.Int32),
+        "scores": pl.List(pl.Float32),
+    }
+    return {
+        name: pl.DataFrame(output[name], schema=schema, orient="row")
+        for name in SOURCES
+    }

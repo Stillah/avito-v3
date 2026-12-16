@@ -21,15 +21,24 @@ def policies():
     grid = {}
 
     def add(name, weights, constant=60, reserve=None, count=0):
-        grid[name] = dict(weights=list(weights), constant=constant, reserve=reserve, count=count)
+        grid[name] = {
+            "weights": list(weights),
+            "constant": constant,
+            "reserve": reserve,
+            "count": count,
+        }
 
     for i, source in enumerate(CHANNELS):
         add(source, [int(j == i) for j in range(len(CHANNELS))])
     add("four_source_rrf", [1, 0, 1, 1, 1])
     add("five_source_rrf", [1, 1, 1, 1, 1])
     for n in (10, 20, 40, 60, 80):
-        for first, other in (("recent", "als"), ("recent", "ppr"),
-                             ("ppr", "als"), ("als", "ppr")):
+        for first, other in (
+            ("recent", "als"),
+            ("recent", "ppr"),
+            ("ppr", "als"),
+            ("als", "ppr"),
+        ):
             add(f"{first}{n}_{other}", grid[other]["weights"], reserve=first, count=n)
     for constant in (10, 60):
         for ppr in (0.25, 0.5, 1, 2):
@@ -51,9 +60,14 @@ def read_sources(root, day):
     path = single(root, f"fold_{day}.json")
     info = json.loads(path.read_text())
     if info["day"] != day or info["history_days"] != min(7, day + 28):
-        raise ValueError("Candidate history differs from the required pre-cutoff window")
-    frames = {name: pl.read_parquet(path.with_name(f"{name}_{day}.parquet"))
-              for name in CHANNELS if name != "ppr"}
+        raise ValueError(
+            "Candidate history differs from the required pre-cutoff window"
+        )
+    frames = {
+        name: pl.read_parquet(path.with_name(f"{name}_{day}.parquet"))
+        for name in CHANNELS
+        if name != "ppr"
+    }
     frames["ppr"] = pl.read_parquet(single(root, f"raw_day{day}.parquet"))
     return info, frames
 
@@ -64,12 +78,16 @@ def aligned(seeds, frames):
     for name in CHANNELS:
         keys = QUERY if name == "ppr" else ev.GROUP
         frame = frames[name].select(*keys, pl.col("ids").alias(name))
-        rows = rows.join(frame, on=keys, how="left", validate="m:1", maintain_order="left")
+        rows = rows.join(
+            frame, on=keys, how="left", validate="m:1", maintain_order="left"
+        )
         if name == "recent":
             # history_lists only emits groups with at least one eligible view.
             if frame.join(seeds.select(keys), on=keys, how="anti").height:
                 raise ValueError("Unexpected recent requests")
-            rows = rows.with_columns(pl.col(name).fill_null(pl.lit([], dtype=frame.schema[name])))
+            rows = rows.with_columns(
+                pl.col(name).fill_null(pl.lit([], dtype=frame.schema[name]))
+            )
         elif rows[name].null_count() or frame.height != seeds.select(keys).n_unique():
             raise ValueError(f"Mismatched {name} requests")
     return rows.select(*QUERY, *CHANNELS)
@@ -80,12 +98,12 @@ def positions(anchor, lists):
     columns = []
     for source, values in zip(CHANNELS, lists, strict=True):
         ids = np.asarray(values, dtype=np.int32)
-        columns.append(ids[ids != anchor][:500 if source in ("als", "ppr") else K])
+        columns.append(ids[ids != anchor][: 500 if source in ("als", "ppr") else K])
     items, indices = np.unique(np.concatenate(columns), return_inverse=True)
     ranks = np.zeros((len(CHANNELS), len(items)), dtype=np.int32)
     offset = 0
     for row, ids in zip(ranks, columns):
-        row[indices[offset:offset + len(ids)]] = np.arange(1, len(ids) + 1)
+        row[indices[offset : offset + len(ids)]] = np.arange(1, len(ids) + 1)
         offset += len(ids)
     return items, ranks
 
@@ -112,7 +130,9 @@ class Blend:
             pos = ranks[source]
             keep = np.flatnonzero((pos > 0) & (pos <= count))
             # All reserved items precede all ordinary scores, in source order.
-            out[np.ix_(policies, keep)] = self.weights.sum(axis=1).max() + 1.0 / pos[keep]
+            out[np.ix_(policies, keep)] = (
+                self.weights.sum(axis=1).max() + 1.0 / pos[keep]
+            )
         return out
 
     def recalls(self, ranks, hits, n_relevant):
@@ -128,7 +148,9 @@ class Blend:
         boundary = tied[:, hits].any(axis=1)
         if boundary.any():
             order = np.cumsum(tied[boundary], axis=1, dtype=np.int32)
-            selected[boundary] |= tied[boundary][:, hits] & (order[:, hits] <= remaining[boundary, None])
+            selected[boundary] |= tied[boundary][:, hits] & (
+                order[:, hits] <= remaining[boundary, None]
+            )
         return selected.sum(axis=1) / n_relevant
 
 
@@ -146,7 +168,9 @@ def retrieve(seeds, frames, policy):
 
 def compare_day(cache, root, day, grid, limit):
     info, frames = read_sources(root, day)
-    seeds, _, _, groups, contacts = ev.fold_inputs(cache, day, limit, info["history_days"])
+    seeds, _, _, groups, contacts = ev.fold_inputs(
+        cache, day, limit, info["history_days"]
+    )
     truth = ev.eligible_views(ev.views(cache, day), groups, contacts)
     labels = truth.group_by(ev.GROUP).agg(labels=pl.col("item_id"))
     rows = aligned(seeds, frames).join(labels, on=ev.GROUP, how="inner")
@@ -162,12 +186,18 @@ def compare_day(cache, root, day, grid, limit):
             count += 1
     if not count:
         raise ValueError("No eligible positives on selection day")
-    return [dict(day=day, policy=name, scored=count, recall_at_100=value)
-            for name, value in zip(grid, total / count)]
+    return [
+        {"day": day, "policy": name, "scored": count, "recall_at_100": value}
+        for name, value in zip(grid, total / count)
+    ]
 
 
 def select(cache, root, output, days, limit=5000):
-    if len(set(days)) != len(days) or not days or not all(-28 < day < -5 for day in days):
+    if (
+        len(set(days)) != len(days)
+        or not days
+        or not all(-28 < day < -5 for day in days)
+    ):
         raise ValueError("Selection days must be distinct and precede day -5")
     grid = policies()
     records = []
@@ -175,13 +205,26 @@ def select(cache, root, output, days, limit=5000):
         records.extend(compare_day(cache, root, day, grid, limit))
         print(day, "complete", flush=True)
     daily = pl.DataFrame(records)
-    summary = (daily.group_by("policy").agg(pl.col("recall_at_100").mean())
-               .sort(["recall_at_100", "policy"], descending=[True, False]))
+    summary = (
+        daily.group_by("policy")
+        .agg(pl.col("recall_at_100").mean())
+        .sort(["recall_at_100", "policy"], descending=[True, False])
+    )
     winner = summary.row(0, named=True)
-    selection = dict(**winner, config=grid[winner["policy"]], days=days, limit=limit,
-                     channels=CHANNELS, k=K, policies=len(grid))
-    selection["daily"] = {str(row["day"]): row["recall_at_100"] for row in records
-                          if row["policy"] == winner["policy"]}
+    selection = dict(
+        **winner,
+        config=grid[winner["policy"]],
+        days=days,
+        limit=limit,
+        channels=CHANNELS,
+        k=K,
+        policies=len(grid),
+    )
+    selection["daily"] = {
+        str(row["day"]): row["recall_at_100"]
+        for row in records
+        if row["policy"] == winner["policy"]
+    }
     output.mkdir(exist_ok=True, parents=True)
     daily.write_csv(output / "selection_daily.csv")
     summary.write_csv(output / "selection_summary.csv")
